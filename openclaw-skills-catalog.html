@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>本机 OpenClaw 技能清单</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121932;
+      --panel-2: #0f1530;
+      --text: #e8ecff;
+      --muted: #a9b3d1;
+      --accent: #7cc4ff;
+      --border: rgba(255,255,255,0.08);
+      --chip: rgba(124,196,255,0.12);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: linear-gradient(180deg,#0b1020,#0d1430); color: var(--text); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 80px; }
+    .hero, .section { background: var(--panel-2); border: 1px solid var(--border); border-radius: 22px; padding: 24px; }
+    .hero { background: linear-gradient(135deg, rgba(124,196,255,0.14), rgba(124,196,255,0.06)); }
+    h1,h2 { margin: 0 0 12px; line-height: 1.2; }
+    h1 { font-size: 34px; }
+    p { color: var(--muted); }
+    .toc { display:flex; gap:8px; flex-wrap:wrap; margin-top: 14px; }
+    .toc a, .chip { background: var(--chip); color: var(--accent); border:1px solid rgba(124,196,255,.18); padding:6px 10px; border-radius:999px; text-decoration:none; font-size:13px; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap:14px; margin-top: 16px; }
+    .card { background: var(--panel); border:1px solid var(--border); border-radius:16px; padding:16px; }
+    .name { font-weight:700; font-size:17px; margin-bottom:6px; }
+    .hint { color: var(--muted); font-size: 14px; }
+    .section { margin-top:24px; }
+    a { color: var(--accent); }
+    ul { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>本机 OpenClaw 技能清单</h1>
+      <p>这是这台机器上当前 bundled skills 的简明目录。不是每个都细讲，先按用途分组，方便你快速建立地图。</p>
+      <div class="toc">
+        <a href="openclaw-skills-overview.html">← 返回技能系统速览</a>
+        <a href="#core">核心协作</a>
+        <a href="#desktop">桌面与系统</a>
+        <a href="#dev">开发与代码</a>
+        <a href="#docs">知识与文档</a>
+        <a href="#media">媒体与内容</a>
+        <a href="#comm">沟通与消息</a>
+        <a href="#misc">其他专项</a>
+      </div>
+    </section>
+
+    <section id="core" class="section">
+      <h2>核心协作</h2>
+      <div class="grid">
+        <div class="card"><div class="name">skill-creator</div><div class="hint">教代理如何创建、更新、打包技能。</div></div>
+        <div class="card"><div class="name">clawhub</div><div class="hint">与社区技能库相关，适合找和装社区技能。</div></div>
+        <div class="card"><div class="name">summarize</div><div class="hint">总结内容、提炼重点。</div></div>
+        <div class="card"><div class="name">session-logs</div><div class="hint">处理会话日志、上下文回看。</div></div>
+        <div class="card"><div class="name">model-usage</div><div class="hint">和模型使用情况、消耗相关。</div></div>
+        <div class="card"><div class="name"><a href="find-skills-openclaw.html">find-skills-openclaw</a></div><div class="hint">本地自定义技能草稿：先判断现有能力，再按 ClawHub 做精准技能推荐。</div></div>
+      </div>
+    </section>
+
+    <section id="desktop" class="section">
+      <h2>桌面与系统</h2>
+      <div class="grid">
+        <div class="card"><div class="name">peekaboo</div><div class="hint">macOS 原生截图、窗口读取、UI 自动化。</div></div>
+        <div class="card"><div class="name">canvas</div><div class="hint">和画布/界面展示相关。</div></div>
+        <div class="card"><div class="name">tmux</div><div class="hint">终端多路复用工作流。</div></div>
+        <div class="card"><div class="name">healthcheck</div><div class="hint">主机安全、硬化、巡检。</div></div>
+        <div class="card"><div class="name">camsnap</div><div class="hint">摄像头/拍照类能力。</div></div>
+        <div class="card"><div class="name">eightctl</div><div class="hint">专项控制类技能。</div></div>
+      </div>
+    </section>
+
+    <section id="dev" class="section">
+      <h2>开发与代码</h2>
+      <div class="grid">
+        <div class="card"><div class="name">coding-agent</div><div class="hint">把复杂编码工作委托给编码代理。</div></div>
+        <div class="card"><div class="name">github</div><div class="hint">GitHub CLI 工作流。</div></div>
+        <div class="card"><div class="name">gh-issues</div><div class="hint">Issue → 实现 → PR → review 链路。</div></div>
+        <div class="card"><div class="name">gemini</div><div class="hint">Gemini 相关能力封装。</div></div>
+        <div class="card"><div class="name">oracle</div><div class="hint">数据库/企业系统专项技能。</div></div>
+        <div class="card"><div class="name">xurl</div><div class="hint">面向 URL/抓取/请求类的专项能力。</div></div>
+      </div>
+    </section>
+
+    <section id="docs" class="section">
+      <h2>知识与文档</h2>
+      <div class="grid">
+        <div class="card"><div class="name">obsidian</div><div class="hint">Obsidian 笔记库工作流。</div></div>
+        <div class="card"><div class="name">notion</div><div class="hint">Notion 工作流。</div></div>
+        <div class="card"><div class="name">nano-pdf</div><div class="hint">PDF 编辑与处理。</div></div>
+        <div class="card"><div class="name">gog</div><div class="hint">Google Workspace：Gmail / Drive / Calendar 等。</div></div>
+        <div class="card"><div class="name">apple-notes</div><div class="hint">Apple Notes 相关。</div></div>
+        <div class="card"><div class="name">apple-reminders</div><div class="hint">提醒事项工作流。</div></div>
+        <div class="card"><div class="name">bear-notes</div><div class="hint">Bear 笔记相关。</div></div>
+        <div class="card"><div class="name">blogwatcher</div><div class="hint">博客/更新追踪。</div></div>
+      </div>
+    </section>
+
+    <section id="media" class="section">
+      <h2>媒体与内容</h2>
+      <div class="grid">
+        <div class="card"><div class="name">gifgrep</div><div class="hint">GIF 搜索与处理。</div></div>
+        <div class="card"><div class="name">video-frames</div><div class="hint">视频抽帧与相关处理。</div></div>
+        <div class="card"><div class="name">nano-banana-pro</div><div class="hint">图像生成/编辑。</div></div>
+        <div class="card"><div class="name">openai-image-gen</div><div class="hint">OpenAI 图像生成相关。</div></div>
+        <div class="card"><div class="name">openai-whisper</div><div class="hint">语音转写。</div></div>
+        <div class="card"><div class="name">openai-whisper-api</div><div class="hint">Whisper API 版转写。</div></div>
+        <div class="card"><div class="name">sag</div><div class="hint">语音/TTS 相关。</div></div>
+        <div class="card"><div class="name">sherpa-onnx-tts</div><div class="hint">本地 TTS 相关。</div></div>
+        <div class="card"><div class="name">songsee</div><div class="hint">歌曲/媒体内容识别相关。</div></div>
+      </div>
+    </section>
+
+    <section id="comm" class="section">
+      <h2>沟通与消息</h2>
+      <div class="grid">
+        <div class="card"><div class="name">discord</div><div class="hint">Discord 消息与频道动作。</div></div>
+        <div class="card"><div class="name">slack</div><div class="hint">Slack 协作。</div></div>
+        <div class="card"><div class="name">imsg</div><div class="hint">iMessage / SMS。</div></div>
+        <div class="card"><div class="name">bluebubbles</div><div class="hint">BlueBubbles 消息生态。</div></div>
+        <div class="card"><div class="name">wacli</div><div class="hint">WhatsApp CLI 相关。</div></div>
+        <div class="card"><div class="name">voice-call</div><div class="hint">语音通话相关能力。</div></div>
+        <div class="card"><div class="name">himalaya</div><div class="hint">邮件工作流。</div></div>
+      </div>
+    </section>
+
+    <section id="misc" class="section">
+      <h2>其他专项</h2>
+      <div class="grid">
+        <div class="card"><div class="name">1password</div><div class="hint">密码与 secrets 管理。</div></div>
+        <div class="card"><div class="name">openhue</div><div class="hint">Philips Hue 灯光控制。</div></div>
+        <div class="card"><div class="name">weather</div><div class="hint">天气。</div></div>
+        <div class="card"><div class="name">spotify-player</div><div class="hint">Spotify 控制。</div></div>
+        <div class="card"><div class="name">sonoscli</div><div class="hint">Sonos 设备控制。</div></div>
+        <div class="card"><div class="name">things-mac</div><div class="hint">Things 任务管理。</div></div>
+        <div class="card"><div class="name">trello</div><div class="hint">Trello 工作流。</div></div>
+        <div class="card"><div class="name">blucli</div><div class="hint">蓝牙/设备相关专项。</div></div>
+        <div class="card"><div class="name">mcporter</div><div class="hint">专项工具封装。</div></div>
+        <div class="card"><div class="name">goplaces</div><div class="hint">地点/位置相关。</div></div>
+        <div class="card"><div class="name">ordercli</div><div class="hint">外卖订单相关。</div></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

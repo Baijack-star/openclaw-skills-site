@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>find-skills-openclaw 技能说明</title>
+  <style>
+    :root{--bg:#0b1020;--panel:#121932;--panel2:#0f1530;--text:#e8ecff;--muted:#a9b3d1;--accent:#7cc4ff;--accent2:#8effc1;--border:rgba(255,255,255,.08);--chip:rgba(124,196,255,.12)}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:linear-gradient(180deg,#0b1020,#0d1430);color:var(--text);line-height:1.65}
+    .wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}.hero,.section{background:var(--panel2);border:1px solid var(--border);border-radius:22px;padding:24px}.hero{background:linear-gradient(135deg,rgba(124,196,255,.14),rgba(142,255,193,.07))}h1,h2,h3{margin:0 0 12px;line-height:1.2}h1{font-size:34px}h2{font-size:24px;margin-top:0}p,li{color:var(--muted)}.section{margin-top:22px}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.chip,.btn{background:var(--chip);color:var(--accent);border:1px solid rgba(124,196,255,.18);padding:6px 10px;border-radius:999px;text-decoration:none;font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px}.good{color:var(--accent2);font-weight:700}code{background:rgba(255,255,255,.08);padding:2px 6px;border-radius:8px;color:#fff}.quote{padding:14px 16px;border-left:3px solid var(--accent);background:rgba(255,255,255,.03);border-radius:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>find-skills-openclaw</h1>
+      <p>一个为 OpenClaw + ClawHub 生态设计的本地技能原型。它不是“技能推销员”，而是先判断当前能力够不够，再决定是否推荐社区技能。</p>
+      <div class="chips">
+        <a class="btn" href="openclaw-skills-catalog.html">← 返回技能清单</a>
+        <span class="chip">本地自定义技能</span>
+        <span class="chip">OpenClaw 导向</span>
+        <span class="chip">ClawHub 推荐器</span>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>它解决什么问题？</h2>
+      <p>用户常问的不是“给我找一个技能”，而是：</p>
+      <ul>
+        <li>你现在能不能做这个？</li>
+        <li>有没有现成技能？</li>
+        <li>值不值得安装一个新技能？</li>
+        <li>本机已有能力够不够，还是该去 ClawHub 找社区技能？</li>
+      </ul>
+      <p>这个技能就是把这个判断流程显式化。</p>
+    </section>
+
+    <section class="section">
+      <h2>核心原则</h2>
+      <div class="quote">
+        <strong class="good">Don’t act like a skill salesman. Act like a capability judge.</strong>
+      </div>
+      <ul>
+        <li>先看当前工具能不能直接做</li>
+        <li>再看 bundled / local / workspace skills</li>
+        <li>只有现有能力不够时，才去 ClawHub 搜</li>
+        <li>推荐时要说明缺口、收益、成本、是否刚需</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>当前目录结构</h2>
+      <div class="grid">
+        <div class="card"><strong>SKILL.md</strong><p>定义触发条件、工作流、输出格式和判断原则。</p></div>
+        <div class="card"><strong>scripts/list-local-skills.sh</strong><p>列出本机 bundled / local / workspace skills。</p></div>
+        <div class="card"><strong>scripts/search-clawhub.sh</strong><p>统一执行 ClawHub 搜索、总装机榜、trending 榜。</p></div>
+        <div class="card"><strong>references/recommendation-rubric.md</strong><p>定义推荐标准，避免乱推技能。</p></div>
+        <div class="card"><strong>references/examples.md</strong><p>真实试跑案例：网页搜索、桌面自动化、GitHub、Sonos、Discord 社区问答检索。</p></div>
+        <div class="card"><strong>references/when-to-recommend-community-skills.md</strong><p>专门约束什么时候才该认真推荐社区技能。</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>它现在已经会做什么？</h2>
+      <ul>
+        <li>遇到“有没有技能做 X”时，优先检查现有能力</li>
+        <li>识别 bundled skill 已经足够的情况，比如 <code>peekaboo</code>、<code>gh-issues</code></li>
+        <li>在确实有缺口时，再把 ClawHub 候选拿出来比较</li>
+        <li>给出更克制的结论：<strong>用现有能力 / 可选安装 / 推荐安装 / 不建议安装</strong></li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2>它现在还差什么？</h2>
+      <ul>
+        <li>更多真实问题压测</li>
+        <li>脚本输出进一步收紧</li>
+        <li>必要时再做打包与发布</li>
+      </ul>
+      <p>也就是说，它已经像一个很像样的<strong>原型</strong>，但还不是完全收口的公开发布版。</p>
+    </section>
+  </div>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenClaw 技能系统速览</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121932;
+      --panel-2: #0f1530;
+      --text: #e8ecff;
+      --muted: #a9b3d1;
+      --accent: #7cc4ff;
+      --accent-2: #8effc1;
+      --border: rgba(255,255,255,0.08);
+      --chip: rgba(124,196,255,0.12);
+      --warn: #ffd479;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #0b1020 0%, #0d1430 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+    }
+    .hero {
+      background: linear-gradient(135deg, rgba(124,196,255,0.14), rgba(142,255,193,0.08));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.22);
+    }
+    h1,h2,h3 { line-height: 1.2; margin: 0 0 12px; }
+    h1 { font-size: 38px; }
+    h2 { font-size: 26px; margin-top: 34px; }
+    h3 { font-size: 18px; margin-top: 22px; }
+    p { margin: 10px 0; color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+    .card strong { color: var(--text); }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .chip {
+      background: var(--chip);
+      color: var(--accent);
+      border: 1px solid rgba(124,196,255,.18);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+    }
+    ul { padding-left: 20px; color: var(--muted); }
+    li { margin: 8px 0; }
+    code {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.95em;
+    }
+    .section {
+      margin-top: 24px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .highlight {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+    .warn {
+      color: var(--warn);
+      font-weight: 700;
+    }
+    .footer {
+      margin-top: 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>OpenClaw 技能系统速览</h1>
+      <p>给小邵的实用版地图：什么是技能、官方技能在哪、社区技能库怎么用、以及那个“教代理创建技能的技能”到底在教什么。</p>
+      <div class="chips">
+        <span class="chip">官方技能</span>
+        <span class="chip">ClawHub 社区技能库</span>
+        <span class="chip">skill-creator</span>
+        <span class="chip">如何自己做技能</span>
+      </div>
+      <div class="chips" style="margin-top:16px;">
+        <a class="chip" href="#what">什么是技能</a>
+        <a class="chip" href="#official">官方技能库</a>
+        <a class="chip" href="#community">社区技能库</a>
+        <a class="chip" href="#creator">skill-creator</a>
+        <a class="chip" href="#advice">建议顺序</a>
+        <a class="chip" href="openclaw-skills-catalog.html">本机技能清单 →</a>
+      </div>
+    </section>
+
+    <section id="what" class="section">
+      <h2>1. 技能到底是什么？</h2>
+      <p><span class="highlight">工具</span> 是能力本身，比如读文件、跑命令、控制浏览器、发消息。</p>
+      <p><span class="highlight">技能</span> 是教代理怎么把这些工具组合起来做具体事情的“说明书”或“作战手册”。</p>
+      <ul>
+        <li>安装技能 ≠ 自动获得新权限</li>
+        <li>技能更像是让代理学会某条工作流</li>
+        <li>所以技能的价值在于：流程、经验、领域知识、可复用脚本</li>
+      </ul>
+    </section>
+
+    <section id="official" class="section">
+      <h2>2. 官方技能库在哪？</h2>
+      <p>你这台机器上本机自带了一批 OpenClaw bundled skills，位置在：</p>
+      <p><code>/usr/local/lib/node_modules/openclaw/skills</code></p>
+      <p>我刚实际看到的部分技能包括：</p>
+      <div class="grid">
+        <div class="card"><strong>peekaboo</strong><p>macOS 原生截图 / UI 自动化</p></div>
+        <div class="card"><strong>coding-agent</strong><p>把复杂编码任务委托给 Codex / Claude Code 等</p></div>
+        <div class="card"><strong>discord</strong><p>Discord 协作与频道动作</p></div>
+        <div class="card"><strong>github</strong><p>GitHub CLI 工作流</p></div>
+        <div class="card"><strong>gh-issues</strong><p>面向 issue→实现→PR→review 的任务链</p></div>
+        <div class="card"><strong>obsidian</strong><p>Obsidian / Markdown 笔记自动化</p></div>
+        <div class="card"><strong>1password</strong><p>1Password CLI / secrets 管理</p></div>
+        <div class="card"><strong>weather</strong><p>天气查询</p></div>
+        <div class="card"><strong>skill-creator</strong><p>教代理如何创建/更新技能</p></div>
+        <div class="card"><strong>clawhub</strong><p>和社区技能库相关的技能</p></div>
+      </div>
+    </section>
+
+    <section id="community" class="section">
+      <h2>3. 社区技能库在哪？</h2>
+      <p>核心入口是：</p>
+      <p><a href="https://clawhub.com" target="_blank" rel="noreferrer">https://clawhub.com</a></p>
+      <ul>
+        <li>它可以理解成 OpenClaw 的公开技能广场 / 注册表 / 市场</li>
+        <li>社区里别人做好的技能可以在这里浏览、搜索、安装、发布</li>
+        <li>如果你想看“别人已经踩过坑的轮子”，这里就是重点区域</li>
+      </ul>
+      <p class="warn">但有个现实点要记住：社区技能不是天然可信。看见能用的，最好先读 SKILL.md，再决定要不要装。</p>
+    </section>
+
+    <section id="creator" class="section">
+      <h2>4. `skill-creator` 这个技能在教什么？</h2>
+      <p>它本质上是一个“做技能的方法论技能”。不是教花活，是教怎么把技能做得像样。</p>
+      <div class="grid">
+        <div class="card">
+          <strong>原则 1：技能要短而准</strong>
+          <p>默认模型已经很聪明。只放那些模型不知道、但对执行确实有帮助的东西。</p>
+        </div>
+        <div class="card">
+          <strong>原则 2：把技能当给另一个代理的说明书</strong>
+          <p>写给“另一个你”看，让它一看就知道何时触发、怎么执行、哪里有坑。</p>
+        </div>
+        <div class="card">
+          <strong>原则 3：渐进加载</strong>
+          <p>先看元信息，命中后再读 SKILL.md，需要时再读 references / scripts，避免上下文爆炸。</p>
+        </div>
+      </div>
+
+      <h3>标准结构</h3>
+      <p>一个技能至少有：</p>
+      <p><code>SKILL.md</code></p>
+      <p>可选还可以有：</p>
+      <ul>
+        <li><code>scripts/</code>：可复用脚本</li>
+        <li><code>references/</code>：按需读取的参考资料</li>
+        <li><code>assets/</code>：输出时要用到的模板、素材等</li>
+      </ul>
+
+      <h3>它建议的创建流程</h3>
+      <ol>
+        <li>先弄清楚这个技能到底解决什么问题</li>
+        <li>规划哪些内容适合复用</li>
+        <li>初始化技能</li>
+        <li>写 <code>SKILL.md</code> / 脚本 / references</li>
+        <li>打包成 <code>.skill</code></li>
+        <li>根据真实使用继续迭代</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <h2>5. 做技能时最该学什么？</h2>
+      <ul>
+        <li><strong>触发描述要写好</strong>：什么时候该用这个技能，主要靠 frontmatter 里的 <code>description</code></li>
+        <li><strong>别把 README 心态带进来</strong>：技能不是给人看热闹的，是给代理执行的</li>
+        <li><strong>能脚本化的就脚本化</strong>：反复重写的逻辑，放进 <code>scripts/</code> 最省事</li>
+        <li><strong>详细资料放 references</strong>：别把 SKILL.md 写成一堵墙</li>
+        <li><strong>真实任务驱动迭代</strong>：技能最好是边用边改，不要闭门造车</li>
+      </ul>
+    </section>
+
+    <section id="advice" class="section">
+      <h2>6. 如果你现在要开始折腾技能，建议顺序</h2>
+      <div class="grid">
+        <div class="card">
+          <strong>第一步：看官方技能</strong>
+          <p>先拆 bundled skills，学官方是怎么写 SKILL.md 的。</p>
+        </div>
+        <div class="card">
+          <strong>第二步：看 ClawHub</strong>
+          <p>去社区里看别人是怎么封装真实需求的，重点找高复用的技能。</p>
+        </div>
+        <div class="card">
+          <strong>第三步：用 skill-creator 思路自己做</strong>
+          <p>别从抽象概念开始，从“最近反复做的任务”开始做技能。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>7. 我对你现在最值钱的建议</h2>
+      <ul>
+        <li>先把 <strong>peekaboo</strong> 相关经验固化成一个补充技能/参考说明</li>
+        <li>再看 <strong>coding-agent</strong> 和 <strong>skill-creator</strong>，这样你会同时掌握“让代理写代码”和“让代理学会能力”两条线</li>
+        <li>把 ClawHub 当作“找现成轮子和设计样本”的地方，而不是闭眼安装市场</li>
+      </ul>
+    </section>
+
+    <p class="footer">本页由白龙马整理。当前结论基于本机 bundled skills、skill-creator 技能说明，以及对 ClawHub / OpenClaw 技能体系的资料核对。</p>
+  </div>
+</body>
+</html>
